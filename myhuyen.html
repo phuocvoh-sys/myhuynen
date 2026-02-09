@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Gửi Mỹ Huyền 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(#ffe6eb,#fff);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+}
+
+h1,h2{color:#d6336c}
+
+p{
+  font-size:20px;
+  max-width:600px;
+  animation:shake 2s infinite;
+}
+
+img{
+  width:260px;
+  border-radius:22px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  animation:float 3s ease-in-out infinite;
+  margin-bottom:20px;
+}
+
+/* chữ rung nhẹ */
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-2px)}
+  75%{transform:translateX(2px)}
+}
+
+/* ảnh bay nhẹ */
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* tim bay */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:fly 6s linear infinite;
+  color:#ff4d6d;
+}
+@keyframes fly{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-120vh);opacity:0}
+}
+
+/* nút nhạc */
+#musicBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  padding:12px 18px;
+  border:none;
+  border-radius:30px;
+  background:#d6336c;
+  color:white;
+  font-size:16px;
+  box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+</style>
+</head>
+
+<body>
+
+<button id="musicBtn">🎵 Mỹ Huyền ơi, bấm vào đây nè 💕</button>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c6c8c3b8d2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn = document.getElementById("musicBtn");
+const music = document.getElementById("bgMusic");
+btn.onclick = ()=>{ music.play(); btn.style.display="none"; }
+
+// tim bay
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=16+Math.random()*20+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+</script>
+
+<section>
+  <h1>Hey Mỹ Huyền 💕</h1>
+  <p>Kéo lên nha…  
+  anh có điều muốn nói 😘</p>
+</section>
+
+<section>
+  <img src="anh1.jpg">
+  <h2>Nụ cười của em</h2>
+  <p>và thiên thần nhỏ  
+  là cả thế giới của anh 💖</p>
+</section>
+
+<section>
+  <img src="anh2.jpg">
+  <h2>Gia đình</h2>
+  <p>là nơi anh luôn muốn quay về 😄</p>
+</section>
+
+<section>
+  <img src="anh3.jpg">
+  <h1>Anh chọn em ❤️</h1>
+  <p>
+  Valentine này  
+  và cả những ngày sau nữa…  
+  anh vẫn chọn <b>Mỹ Huyền</b>
+  </p>
+  <p>— Chồng yêu em 💕</p>
+</section>
+
+</body>
+</html>
